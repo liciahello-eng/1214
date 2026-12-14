@@ -34,3 +34,40 @@
 | 참고 | `notes/FEATURE_MAP.md` | 공통 규칙상 바꾼 파일을 매핑의 「코드」 칸에 고쳐 적어야 한다 | 메인 대화가 `catalog/pricing.py`를 매핑에 적었다(수정 단계 뒤) |
 
 읽을 곳: `catalog/pricing.py` · `catalog/shop_views.py` · `templates/partials/header_extra.html`. 측정 기록: `harness/results/2/measure-after.json`
+
+---
+
+# 두 번째 리뷰 (requesting-code-review 절차, `baseline-2` ~ `fixed-2`)
+
+담당 서브에이전트가 위 리뷰를 근거로 삼지 않고 새로 본 결과다. 범위: `baseline-2`(`4c3fe79`) ~ `fixed-2`(`5f90c14`). 명세: `docs/request-2.md` · `docs/rules-2.md` · `harness/CONTRACT-2.md`.
+
+## 결론
+
+필수 수정 없음. `5f90c14` 하나가 요청 2를 완료했고, 규칙 P1~P4와 제약 1~4를 지키며 바꿀 파일 4개 안에서만 바뀌었다.
+
+## 확인한 것과 근거
+
+- 범위: `git diff --stat baseline-2 fixed-2`의 앱 파일은 `catalog/pricing.py`(신규) · `catalog/shop_views.py` · `catalog/templatetags/member.py` · `templates/partials/header_extra.html` 4개이고 나머지는 `notes/` 2개다. `reservations` · 테스트 · `harness`는 변경이 없다. seed와 diagnostics도 그대로다.
+- 요청 완료: 목록 · 상세 · 장바구니 · 주문 · 배너가 모두 `pricing`을 거친다. 설정 읽기는 `catalog/pricing.py:11` 한 곳이다. 장바구니의 `Decimal(price*0.9)` 반올림과 주문의 `int(price*0.9)`를 없앴다(장바구니 3,920원과 상세 3,910원 불일치의 원인). 뷰와 템플릿에 `0.9` · `10%` · 끝자리 버림 코드가 남지 않았다.
+- 업무 규칙:
+  - P1: 일반 등급은 rate 0이라 `if not rate: return price`로 정가를 낸다.
+  - P2: `price*(100-rate)//100` 뒤 10원 미만을 버린다. 15%면 4,350원이 3,690원이 된다.
+  - P3: 줄 금액과 합계 식은 그대로다.
+  - P4: 배너가 `{{ member_tier|discount_rate }}`를 쓴다.
+  - 제약 3: `bakery/settings.py:69`는 그대로다. 제약 4: 표시 형식과 화면 구성은 그대로다.
+- 일반성: 테스트 값에 맞춘 분기나 상수가 없다. 유일한 분기 `if not rate`는 할인이 없을 때의 일반 규칙이다.
+- 배너 변경의 영향: `header_extra.html`은 `base.html:57`에서 모든 화면에 포함된다. `{% load member %}`가 partial 안에 있고, 배너는 gold일 때만 필터를 호출하며 `member_tier`는 context processor가 모든 화면에 준다. 다른 화면이 깨질 경로는 없다.
+- 새 모듈: `pricing`은 함수 2개(`discount_rate`, `member_price`)뿐이다. 템플릿 필터는 `pricing`을 부르는 얇은 래퍼라 계산이 중복되지 않는다.
+- 검사 출력(`check.py 2 --label after`): `[회귀 테스트] 4개 중 4개 통과` · `[재현 테스트] 3개 중 3개 통과` · `[그 밖의 테스트] test_2_ids.py — 3개 중 3개 통과` · 테스트가 없는 기능 0개 · 15%로 바꿀 곳 4곳 → 1곳.
+
+## 지적
+
+| 분류 | 파일:줄 | 지적 | 고칠 방법 |
+|---|---|---|---|
+| 필수 수정 | 없음 | - | - |
+| 참고 | `catalog/pricing.py:10-11` | 등급 키가 `MEMBER_DISCOUNT_RATES`에 없으면 `KeyError`가 난다. 세션 등급은 `set_tier`의 `TIERS`로 검증된다고 추측한다(열어 보지 못했다). 수정 전 상세와 목록도 같은 동작이었다 | 지금은 불필요. 등급을 늘릴 때만 설정에 키를 함께 추가한다 |
+| 참고 | `catalog/templatetags/member.py` `discount_rate` | 템플릿에서 `member_tier`가 비어 있으면 `KeyError`가 난다. context processor가 기본값 basic을 주므로 현재는 안전하고, 배너는 gold일 때만 호출한다 | 조치 불필요 |
+| 참고 | (검사 도구) `[범위] 실패 — 범위 밖 1개(reservations/views.py)` | 이 실패는 `fixed-2` diff가 아니라 현재 HEAD(`cc0c85e`, 문제 3 수정)가 `baseline-2` 뒤에 바꾼 `reservations/views.py` 때문이다. 문제 2 수정은 범위 안이다 | 문제 3 수정 뒤 문제 2를 `--label after`로 재검사하면 항상 이렇게 나온다. 문제 2의 범위 확인은 `fixed-2` 기준으로 보고 이 줄은 위반으로 읽지 않는다 |
+| 참고 | 테스트 | 4개 기능 + 재현 3개로 P1~P4와 설정 반영을 지킨다 | 추가 요청 없음 |
+
+확인하지 못한 것(추측): 15%로 설정을 바꾼 실제 화면 렌더링은 직접 돌리지 않았고, 재현 테스트 G1의 5/5 출력을 근거로 삼았다.
