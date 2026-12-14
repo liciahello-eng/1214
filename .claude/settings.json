@@ -1,0 +1,63 @@
+{
+  "language": "korean",
+  "permissions": {
+    "defaultMode": "default",
+    "allow": [
+      "Bash(git status*)",
+      "PowerShell(git status*)",
+      "Bash(git diff*)",
+      "PowerShell(git diff*)",
+      "Bash(git log*)",
+      "PowerShell(git log*)",
+      "Bash(git show*)",
+      "PowerShell(git show*)",
+      "Bash(git tag)",
+      "PowerShell(git tag)",
+      "Edit(/notes/**)",
+      "Write(/notes/**)"
+    ],
+    "ask": [
+      "Edit(/requirements/**)",
+      "Write(/requirements/**)",
+      "Edit(/.claude/**)",
+      "Write(/.claude/**)",
+      "Edit(/CLAUDE.md)",
+      "Write(/CLAUDE.md)",
+      "Bash(*pip install*)",
+      "PowerShell(*pip install*)",
+      "Bash(*kituv.py*)",
+      "PowerShell(*kituv.py*)",
+      "Bash(*-m venv*)",
+      "PowerShell(*-m venv*)",
+      "Bash(*manage.py migrate*)",
+      "PowerShell(*manage.py migrate*)",
+      "Bash(*manage.py loaddata*)",
+      "PowerShell(*manage.py loaddata*)",
+      "Bash(*load_initial_data*)",
+      "PowerShell(*load_initial_data*)",
+      "Bash(*update_index*)",
+      "PowerShell(*update_index*)"
+    ],
+    "deny": [
+      "Edit(/tests/expected/**)",
+      "Write(/tests/expected/**)",
+      "Bash(*tests/expected*)",
+      "PowerShell(*tests\\expected*)",
+      "PowerShell(*tests/expected*)",
+      "Edit(/.venv/**)",
+      "Write(/.venv/**)",
+      "Edit(/bakerydemodb)",
+      "Write(/bakerydemodb)",
+      "Bash(git commit*)",
+      "PowerShell(git commit*)",
+      "Bash(git tag *)",
+      "PowerShell(git tag *)",
+      "Bash(git push*)",
+      "PowerShell(git push*)",
+      "Bash(git reset --hard*)",
+      "PowerShell(git reset --hard*)",
+      "Bash(git clean*)",
+      "PowerShell(git clean*)"
+    ]
+  }
+}
