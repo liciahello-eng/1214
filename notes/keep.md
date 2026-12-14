@@ -16,7 +16,7 @@
    - 원산지가 두 줄인 빵이 있다: appam-hoppers = "India (Kerala)↵Sri Lanka", bhakri = "India↵Pakistan". 줄바꿈 그대로가 "지금 동작"
 4. 매장 — 매장 6곳(new-york, reykjavik, london, wellington, hofn, akranes). 상세 화면에 요일별 영업시간과 "This location is currently open" 문구, 쉬는 날은 "Closed"가 보인다 [서버]
    - 영업 상태는 서버 현재 시각(`datetime.now()`, locations/models.py:186)에 따라 바뀐다 → 테스트는 시각을 고정해야 한다
-5. 검색 — `/search/?q=bread`는 글 · 빵 결과 링크 6개가 나온다(빵 Bagel · Black bread, 글 Bread and Circuses · The Great Icelandic Baking Show · The Joy of (Baking) Soda · The Greatest Thing Since Sliced Bread). 매장은 나오지 않는다. 처음에 적은 「링크 9개」는 틀린 값이라 2026-12-14 원본 응답으로 바로잡음. 맞는 게 없으면 "No results found" [서버]
+5. 검색 — `/search/?q=bread`는 글 · 빵 결과 링크 5개가 나온다(빵 Black bread, 글 Bread and Circuses · The Great Icelandic Baking Show · The Joy of (Baking) Soda · The Greatest Thing Since Sliced Bread). 매장은 나오지 않는다. 2022년 원본은 Bagel도 냈으나(원본 버그: 이미지 pk 39 「Rye Bread」와 빵 pk 39 Bagel의 id 충돌) 새 판에서 고쳐져 새 판 결과를 정답으로 정함 — 근거는 notes/decisions.md. 처음에 적은 「링크 9개」는 틀린 값. 맞는 게 없으면 "No results found" [서버]
    - 상단 검색창은 `/search`(슬래시 없음)로 보내고 `/search/`로 이동한다(header.html:13)
 6. 문의 — `/contact-us/` 폼: Subject · Your Name · Your Email · Purpose(Comment, Question, Feedback) · Body 모두 필수. 보내면 "Thanks! We've received your message…" 감사 화면 [감사 화면: 화면 확인 필요 — 아래 참고]
 7. 외부 연동 API — `/api/v2/pages/`는 `meta.total_count` 30, 항목마다 id · meta(type, detail_url, html_url, slug, first_published_at, locale) · title [서버]

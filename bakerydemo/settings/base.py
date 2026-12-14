@@ -54,15 +54,13 @@ INSTALLED_APPS = [
     'wagtail.admin',
     'wagtail.api.v2',
     'wagtail.locales',
-    'wagtail.contrib.modeladmin',
     'wagtail.contrib.routable_page',
     'wagtail.contrib.simple_translation',
-    'wagtail.core',
+    'wagtail',
 
     'rest_framework',
     'modelcluster',
     'taggit',
-    'wagtailfontawesome',
     'debug_toolbar',
 
     'django.contrib.admin',
@@ -149,8 +147,6 @@ TIME_ZONE = 'UTC'
 
 USE_I18N = True
 
-USE_L10N = True
-
 USE_TZ = True
 
 
@@ -162,8 +158,14 @@ STATICFILES_FINDERS = [
     'django.contrib.staticfiles.finders.AppDirectoriesFinder',
 ]
 
+import wagtailfontawesome
+
 STATICFILES_DIRS = [
     os.path.join(PROJECT_DIR, 'static'),
+    # wagtailfontawesome 1.1.x는 Wagtail 8에서 앱으로 올릴 수 없다(wagtail_hooks.py가 제거된
+    # wagtail.core.hooks · pkg_resources를 부른다). 앱 대신 정적 파일 폴더만 쓴다.
+    # 주소는 그대로 /static/wagtailfontawesome/css/fontawesome.css 이다.
+    os.path.join(os.path.dirname(wagtailfontawesome.__file__), 'static'),
 ]
 
 STATIC_ROOT = os.path.join(PROJECT_DIR, 'collect_static')

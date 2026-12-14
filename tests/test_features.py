@@ -179,12 +179,15 @@ class LocationTests(OriginalDataTestCase):
 
 
 class SearchTests(OriginalDataTestCase):
-    # keep.md 5 — q=bread: 빵 2 + 글 4 = 링크 6개 (keep.md의 「9개」는 2026-12-14에 6개로 바로잡음)
+    # keep.md 5 — q=bread: 빵 1 + 글 4 = 링크 5개.
+    # 2022년 원본은 Bagel도 냈다(원본 버그: 검색 색인이 content type 없이 object_id만 맞춰 이미지 pk 39 「Rye Bread」가 빵 pk 39 Bagel로 잘못 매칭).
+    # 새 판은 이 버그가 고쳐져 Bagel이 나오지 않는다. 사용자가 새 판 결과를 정답으로 정함(notes/decisions.md).
     def test_search_bread_links(self):
         html = self.html("/search/?q=bread")
         links = re.findall(r'<a href="(/(?:breads|blog|locations)/[a-z0-9-]+/)">([^<]+)</a>', html)
         self.assertEqual(links, [tuple(l) for l in EXPECTED["search_bread"]["links"]])
-        self.assertEqual(len(links), 6)
+        self.assertEqual(len(links), 5)
+        self.assertNotIn(("/breads/bagel/", "Bagel"), links)
 
     # keep.md 5 — 맞는 게 없으면 "No results found"
     def test_search_no_results(self):
@@ -255,7 +258,7 @@ class DataTests(OriginalDataTestCase):
     def test_data_counts(self):
         from taggit.models import Tag
         from wagtail.contrib.forms.models import FormSubmission
-        from wagtail.core.models import Page
+        from wagtail.models import Page
         from wagtail.images.models import Image
 
         from bakerydemo.base.models import FooterText, People
