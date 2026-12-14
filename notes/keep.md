@@ -12,10 +12,11 @@
    - 태그 단추 8개: baking dessert fermentation fire grain sandwich soda yeast [서버]
    - 없는 태그(`/blog/tags/nope/`)는 `/blog/`로 302 이동한다 [서버]
 3. 빵 — 빵마다 원산지·종류가 보인다. 예: anadama-bread = United States (New England) / Yeast bread, anpan = Japan / Sweet bun, bagel = Polish/Ashkenazi Jewish / Yeast bread. 빵 11개 [서버]
-   - 원본 데이터에는 종류가 빈 빵도 있다(appam-hoppers 등) — 빈 채로 그대로 두는 것이 "지금 동작"
+   - 종류가 빈 빵은 없다. 11개 모두 종류가 있다(예: appam-hoppers = "Varies widely") — 2026-12-14 원본 상세 화면 11곳을 읽어 바로잡음
+   - 원산지가 두 줄인 빵이 있다: appam-hoppers = "India (Kerala)↵Sri Lanka", bhakri = "India↵Pakistan". 줄바꿈 그대로가 "지금 동작"
 4. 매장 — 매장 6곳(new-york, reykjavik, london, wellington, hofn, akranes). 상세 화면에 요일별 영업시간과 "This location is currently open" 문구, 쉬는 날은 "Closed"가 보인다 [서버]
    - 영업 상태는 서버 현재 시각(`datetime.now()`, locations/models.py:186)에 따라 바뀐다 → 테스트는 시각을 고정해야 한다
-5. 검색 — `/search/?q=bread`는 글 · 빵 · 매장 결과 링크가 나온다(링크 9개). 맞는 게 없으면 "No results found" [서버]
+5. 검색 — `/search/?q=bread`는 글 · 빵 결과 링크 6개가 나온다(빵 Bagel · Black bread, 글 Bread and Circuses · The Great Icelandic Baking Show · The Joy of (Baking) Soda · The Greatest Thing Since Sliced Bread). 매장은 나오지 않는다. 처음에 적은 「링크 9개」는 틀린 값이라 2026-12-14 원본 응답으로 바로잡음. 맞는 게 없으면 "No results found" [서버]
    - 상단 검색창은 `/search`(슬래시 없음)로 보내고 `/search/`로 이동한다(header.html:13)
 6. 문의 — `/contact-us/` 폼: Subject · Your Name · Your Email · Purpose(Comment, Question, Feedback) · Body 모두 필수. 보내면 "Thanks! We've received your message…" 감사 화면 [감사 화면: 화면 확인 필요 — 아래 참고]
 7. 외부 연동 API — `/api/v2/pages/`는 `meta.total_count` 30, 항목마다 id · meta(type, detail_url, html_url, slug, first_published_at, locale) · title [서버]
