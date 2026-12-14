@@ -11,13 +11,13 @@
 
 ## 실행 명령
 
-가상환경은 활성화하지 않고 앱 Python을 경로로 부른다. 명령은 저장소 맨 위(`bakerydemo`)에서 실행한다. 올린 뒤에는 `.venv`를 `.venv312`로 바꾼다.
+가상환경은 활성화하지 않고 앱 Python을 경로로 부른다. 명령은 저장소 맨 위(`bakerydemo`)에서 실행한다. 판을 올렸으므로 앱 Python은 `.venv312`다(원본 `.venv`는 2022년 판으로 남겨 둔다).
 
 | 하는 일 | Windows PowerShell | Git Bash |
 |---|---|---|
-| 서버(8040) | `.\.venv\Scripts\python.exe manage.py runserver 8040` | `.venv/Scripts/python.exe manage.py runserver 8040` |
-| 테스트 | `.\.venv\Scripts\python.exe manage.py test` | `.venv/Scripts/python.exe manage.py test` |
-| Django 점검 | `.\.venv\Scripts\python.exe manage.py check` | `.venv/Scripts/python.exe manage.py check` |
+| 서버(8040) | `.\.venv312\Scripts\python.exe manage.py runserver 8040` | `.venv312/Scripts/python.exe manage.py runserver 8040` |
+| 테스트 | `.\.venv312\Scripts\python.exe manage.py test` | `.venv312/Scripts/python.exe manage.py test` |
+| Django 점검 | `.\.venv312\Scripts\python.exe manage.py check` | `.venv312/Scripts/python.exe manage.py check` |
 | 빠진 마이그레이션 | `... manage.py makemigrations --check --dry-run` | 같음 |
 | 판 확인 | `.\.venv312\Scripts\python.exe -m pip show wagtail django` | 같은 꼴 |
 
